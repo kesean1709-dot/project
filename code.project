@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic History Timeline</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Quicksand:wght@300;400;600&display=swap');
+
+        :root {
+            --islamic-green: #009955;
+            --gold: #d4af37;
+            --deep-blue: #0a2342;
+        }
+
+        body {
+            background-color: #fdfbf7;
+            font-family: 'Quicksand', sans-serif;
+            color: #333;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--islamic-green), var(--gold), var(--deep-blue));
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .event-card {
+            position: relative;
+            width: 45%;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .event-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .event-card.left {
+            left: 0;
+            padding-right: 40px;
+            text-align: right;
+        }
+
+        .event-card.right {
+            left: 55%;
+            padding-left: 40px;
+            text-align: left;
+        }
+
+        .dot {
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--gold);
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        .left .dot { right: -52px; }
+        .right .dot { left: -52px; }
+
+        .image-container {
+            width: 100%;
+            height: 180px;
+            background-color: #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 3px solid white;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .event-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: var(--deep-blue);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .content-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--islamic-green);
+        }
+
+        @media (max-width: 768px) {
+            .timeline-line { left: 30px; }
+            .event-card { width: calc(100% - 60px); left: 60px !important; text-align: left !important; }
+            .dot { left: -42px !important; }
+            .event-card.left { padding-right: 0; }
+        }
+
+        .header-bg {
+            background: linear-gradient(135deg, #0a2342 0%, #004d2c 100%);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+            border-bottom: 8px solid var(--gold);
+        }
+
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #ffffff;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-bg">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">The Islamic World</h1>
+        <p class="text-xl opacity-90 max-w-2xl mx-auto">A Historical Timeline of Faith, Expansion, and Empires</p>
+    </header>
+
+    <div class="timeline-container">
+        <div class="timeline-line"></div>
+        
+        <div id="timeline-content">
+            <!-- Events will be injected here -->
+        </div>
+    </div>
+
+    <footer class="text-center py-10 text-gray-500 italic">
+        Summative Project - Best Work Effort
+    </footer>
+
+    <script>
+        const apiKey = "";
+        
+        const events = [
+            {
+                year: "610 CE",
+                title: "The Beginning of Islam",
+                description: "Muhammad, while meditating in the Cave of Hira, receives his first revelation from the Angel Gabriel. This event marks the birth of Islam, establishing the concept of Monotheism in the Arabian Peninsula and beginning the transmission of the Quran.",
+                prompt: "A mystical depiction of light shining into a dark cave in the desert of Mecca, subtle angelic glow, ancient atmosphere, high quality digital art"
+            },
+            {
+                year: "632 CE",
+                title: "The Sunni-Shia Split",
+                description: "Following the death of the Prophet Muhammad, the Muslim community faced a crisis of leadership. The divide between those who believed in elected leadership (Sunni) and those who supported hereditary leadership through Ali (Shia) permanently shaped Islamic history.",
+                prompt: "A symbolic representation of two paths diverging in a golden desert, silhouettes of ancient travelers, sunset lighting, high quality digital art"
+            },
+            {
+                year: "632 - 661 CE",
+                title: "The Rashidun Caliphate",
+                description: "Led by the 'Rightly Guided Caliphs,' this era saw the rapid expansion of Islamic territory. Arab armies moved beyond the peninsula, defeating the Byzantine and Sassanid Empires to spread the faith and establish an organized state.",
+                prompt: "An ancient map scroll showing the Middle East with green spreading across borders, desert landscape, 7th century style, high quality digital art"
+            },
+            {
+                year: "661 - 750 CE",
+                title: "The Umayyad Caliphate",
+                description: "Based in Damascus, the Umayyads expanded the empire to its greatest extent, reaching Spain and India. A key military milestone was the massive Siege of Constantinople, showcasing the caliphate's naval and land power.",
+                prompt: "The ancient walls of Constantinople by the sea, Umayyad ships in the harbor, historical military scene, warm lighting, high quality digital art"
+            },
+            {
+                year: "750 - 1258 CE",
+                title: "The Abbasid Caliphate",
+                description: "Known as the Islamic Golden Age, the Abbasids moved the capital to Baghdad. This period was defined by incredible advances in science, medicine, and philosophy, centered around the House of Wisdom.",
+                prompt: "An ancient grand library in Baghdad with scholars, scrolls, astrolabes, and beautiful Islamic geometry, golden light, high quality digital art"
+            },
+            {
+                year: "1299 CE",
+                title: "Rise of the Ottoman Empire",
+                description: "Osman I founded a small principality in Anatolia that would evolve into one of history's most powerful empires. The Ottomans eventually unified much of the Islamic world under a single sultanate.",
+                prompt: "A rising sun over the hills of Anatolia with a silhouette of a Turkish horseman holding a banner, 13th century setting, high quality digital art"
+            },
+            {
+                year: "1453 CE",
+                title: "The Fall of Constantinople",
+                description: "Sultan Mehmed II successfully breached the 'impregnable' walls of Constantinople. This ended the Byzantine Empire and transformed the city into Istanbul, the new heart of the Ottoman Empire and a bridge between East and West.",
+                prompt: "Huge cannons firing at massive stone city walls, smoke and fire, dramatic historical scene, epic atmosphere, high quality digital art"
+            },
+            {
+                year: "1501 CE",
+                title: "Safavid Empire Begins",
+                description: "Shah Ismail I founded the Safavid Empire in Persia, establishing Twelver Shia Islam as the official state religion. This created a distinct Persian identity and a cultural rival to the neighboring Ottoman Empire.",
+                prompt: "Beautiful Persian palace with blue mosaic tiles and domes, lush garden, 16th century Iran, vibrant colors, high quality digital art"
+            },
+            {
+                year: "1526 CE",
+                title: "Founding of the Mughal Empire",
+                description: "Babur, a descendant of Genghis Khan, defeated the Delhi Sultanate to begin the Mughal Empire in India. This era is famous for blending Persian, Islamic, and Indian cultures, eventually producing the Taj Mahal.",
+                prompt: "An elephant with a royal canopy walking through a lush Indian landscape with beautiful marble architecture in the distance, high quality digital art"
+            }
+        ];
+
+        async function generateImage(prompt) {
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        instances: [{ prompt: prompt }],
+                        parameters: { sampleCount: 1 }
+                    })
+                });
+                
+                if (!response.ok) throw new Error('API limit or error');
+                const result = await response.json();
+                return `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+            } catch (error) {
+                // Fallback to a placeholder if API fails or no key
+                return `https://placehold.co/600x400/0a2342/white?text=Islamic+History+Illustration`;
+            }
+        }
+
+        async function initTimeline() {
+            const container = document.getElementById('timeline-content');
+            
+            for (let i = 0; i < events.length; i++) {
+                const event = events[i];
+                const side = i % 2 === 0 ? 'left' : 'right';
+                
+                const card = document.createElement('div');
+                card.className = `event-card ${side}`;
+                
+                card.innerHTML = `
+                    <div class="dot"></div>
+                    <div class="image-container" id="img-container-${i}">
+                        <div class="flex items-center justify-center h-full bg-gray-100">
+                            <div class="loading-spinner"></div>
+                        </div>
+                    </div>
+                    <div class="content-box">
+                        <span class="date-badge">${event.year}</span>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">${event.title}</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm">${event.description}</p>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+
+                // Load image asynchronously
+                generateImage(event.prompt).then(imgUrl => {
+                    const imgDiv = document.getElementById(`img-container-${i}`);
+                    imgDiv.innerHTML = `<img src="${imgUrl}" alt="${event.title}" loading="lazy">`;
+                });
+
+                // Intersection observer for scroll animation
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, { threshold: 0.2 });
+                
+                observer.observe(card);
+            }
+        }
+
+        window.onload = initTimeline;
+    </script>
+</body>
+</html>
